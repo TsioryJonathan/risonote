@@ -45,12 +45,40 @@ In short: you already wrote the notes. Now you might actually reread them :)
 
 ## Screenshots
 
+### From Notion to the site
+
+| What you write in Notion | What you get |
+|---|---|
+| ![A Notion page with headings, a callout, coloured text and a table](docs/screenshots/notion-page.jpg) | ![The same content as a lesson of the site](docs/screenshots/from-notion.png) |
+
+### The assistant
+
+![The assistant answers a question, cites the lesson and sets apart what is not in the notes](docs/screenshots/assistant.png)
+
+It answers from your notes with links to the lessons, and puts anything else in its own box. It is also one click away on every lesson:
+
+![The assistant open next to a lesson](docs/screenshots/bubble.png)
+
+### The mock exam
+
+| The clock is ticking | The moment of truth |
+|---|---|
+| ![An exam question about a piece of code, with the time left](docs/screenshots/exam.png) | ![The mark out of 20, part by part](docs/screenshots/exam-result.png) |
+
+Each open answer is marked point by point, with a reason:
+
+![An open answer with its marking guide and comments](docs/screenshots/exam-marking.png)
+
+### Everything else
+
 | | |
 |---|---|
-| ![Home page with three courses](docs/screenshots/home.png) **Home.** Pick up where you left off | ![A lesson next to its list of lessons](docs/screenshots/lesson.png) **A lesson.** Icons show what is read, learned or to review |
-| ![A quiz question](docs/screenshots/quiz.png) **A quiz.** Keys 1 to 4 work too | ![Home page in dark mode](docs/screenshots/dark.png) **Dark mode.** For when the exam is tomorrow |
+| ![Home page with three courses](docs/screenshots/home.png) **Home.** Pick up where you left off | ![A quiz question](docs/screenshots/quiz.png) **A quiz.** Keys 1 to 4 work too |
+| ![Lists, columns, tabs and a table](docs/screenshots/formats.png) **Notion formats.** Columns, tabs, colours and more | ![Home page in dark mode](docs/screenshots/dark.png) **Dark mode.** For when the exam is tomorrow |
 
 <img src="docs/screenshots/phone.png" width="260" alt="A lesson on a phone">
+
+*Taken with the sample notes. The assistant's words were written for these pictures. Yours will answer in its own way.*
 
 ## Try it in two minutes
 

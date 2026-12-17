@@ -11,7 +11,9 @@ jobs:
       SITE_PASSWORD: demo
       SESSION_SECRET: demo
       DEMO_NOTES: '1'
-      AI_API_KEY: none
+      # The assistant of the pictures is played by scripts/sample-ai.ts.
+      AI_API_KEY: sample
+      AI_BASE_URL: http://localhost:4010
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +23,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: |
+          node scripts/sample-ai.ts &
           npm start > server.log 2>&1 &
           for i in $(seq 30); do curl -sf -o /dev/null http://localhost:3000/login && break; sleep 1; done
           node scripts/screenshots.ts
