@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Test-only values.
+      SITE_PASSWORD: ci-password
+      SESSION_SECRET: ci-secret
+      DEMO_NOTES: '1'
+      NOTION_HIDDEN_IDS: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Public files hold no secret and no question
+        run: |
+          ! grep -rlE 'ci-password|ci-secret|Why do the colours of a risograph' .next/static
+      - name: End-to-end tests
+        run: |
+          npm start > server.log 2>&1 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:3000/login && break; sleep 1; done
+          npm run test:e2e || { tail -50 server.log; exit 1; }

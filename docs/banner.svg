@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Risonote: turn your Notion notes into a revision site">
+  <filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.4" result="n"/><feComposite in="SourceGraphic" in2="n" operator="in"/></filter>
+  <rect width="1200" height="360" rx="14" fill="#f0f6f3"/>
+  <g style="mix-blend-mode:multiply" filter="url(#g)" fill="#0f6b52"><rect x="770" y="60" width="104" height="104"/><rect x="900" y="196" width="104" height="104"/><circle cx="1084" cy="130" r="66"/></g>
+  <g style="mix-blend-mode:multiply" filter="url(#g)" fill="#ff8a3d" transform="translate(5 -4)"><circle cx="952" cy="112" r="52"/><circle cx="822" cy="248" r="52"/><rect x="866" y="102" width="46" height="18"/><rect x="813" y="156" width="18" height="46"/><rect x="943" y="156" width="18" height="46"/><circle cx="1084" cy="204" r="66"/></g>
+  <g font-family="'Bricolage Grotesque','Segoe UI',Helvetica,Arial,sans-serif" font-weight="800">
+    <text x="67" y="178" font-size="104" letter-spacing="-3" fill="#ff8a3d">Risonote</text>
+    <text x="62" y="174" font-size="104" letter-spacing="-3" fill="#12352c">Risonote</text>
+    <text x="66" y="240" font-size="30" font-weight="500" fill="#12352c">Your Notion notes, as a revision site.</text>
+  </g>
+</svg>

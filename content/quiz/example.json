@@ -1,0 +1,114 @@
+[
+  {
+    "id": "art1-001",
+    "course": "ART1",
+    "topic": "Printing",
+    "lesson": "What it is",
+    "text": "Why do the colours of a risograph print rarely line up perfectly?",
+    "answer": "Each ink is printed in its own pass",
+    "wrong": [
+      "The paper shrinks while it is printed",
+      "The drum is replaced after every sheet",
+      "The inks are mixed before printing"
+    ],
+    "why": "The sheet goes through once per ink, and every pass can shift a little."
+  },
+  {
+    "id": "art1-002",
+    "course": "ART1",
+    "topic": "Printing",
+    "lesson": "What it is",
+    "text": "Two translucent inks overlap. What do you see?",
+    "answer": "A third colour",
+    "wrong": [
+      "Only the first ink",
+      "Only the darker ink",
+      "A white gap"
+    ],
+    "why": "Light goes through both layers, so the overlap reads as a new colour."
+  },
+  {
+    "id": "art1-003",
+    "course": "ART1",
+    "topic": "Printing",
+    "lesson": "Preparing a file",
+    "text": "You print in green and orange. What do you send to the machine?",
+    "answer": "One greyscale image per ink",
+    "wrong": [
+      "One full-colour image",
+      "One image with both inks",
+      "Two images in green and orange"
+    ],
+    "why": "The machine only needs to know how much ink goes where, for each pass."
+  },
+  {
+    "id": "cs1-001",
+    "course": "CS1",
+    "topic": "Naming",
+    "lesson": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+    "text": "A method called getGrade() also saves the grade. What is wrong?",
+    "answer": "Its name hides a write",
+    "wrong": [
+      "It should be static",
+      "Its name is too short",
+      "It returns the wrong type"
+    ],
+    "why": "Whoever calls it believes they are only reading."
+  },
+  {
+    "id": "cs1-002",
+    "course": "CS1",
+    "topic": "Naming",
+    "lesson": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+    "text": "What does a good name do to an existing bug?",
+    "answer": "It makes the bug easier to see",
+    "wrong": [
+      "It fixes the bug",
+      "It hides the bug from users",
+      "It has no effect on readers"
+    ],
+    "why": "The name states an intention, so the code that does something else stands out."
+  },
+  {
+    "id": "cs1-003",
+    "course": "CS1",
+    "topic": "Functions",
+    "lesson": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+    "text": "When should a long function be split?",
+    "answer": "When it does several things",
+    "wrong": [
+      "As soon as it is ten lines long",
+      "When it has a loop in it",
+      "Only when it is slow to run"
+    ],
+    "why": "Length is a hint. The real reason is having several jobs mixed together."
+  },
+  {
+    "id": "mem1-001",
+    "course": "MEM1",
+    "topic": "Recall",
+    "lesson": "Testing yourself",
+    "text": "You reread a chapter three times and it feels easy. What should you do?",
+    "answer": "Close it and try to recall it",
+    "wrong": [
+      "Read it once more to be sure",
+      "Move on, it is now learned",
+      "Highlight the key sentences"
+    ],
+    "why": "Feeling at ease with a text is not the same as being able to produce the idea."
+  },
+  {
+    "id": "mem1-002",
+    "course": "MEM1",
+    "topic": "Recall",
+    "lesson": "Session of 05/10/2026",
+    "text": "You have four hours to revise before next week. What works best?",
+    "answer": "Four sessions on different days",
+    "wrong": [
+      "Four hours the evening before",
+      "Four hours today, then nothing",
+      "Two hours, then reading the answers"
+    ],
+    "why": "Forgetting a little between sessions makes each recall stronger."
+  }
+]
