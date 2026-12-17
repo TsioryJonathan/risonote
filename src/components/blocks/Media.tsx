@@ -2,6 +2,7 @@ import { t } from '../../i18n.ts'
 import { safeHref } from '../../lib/code.ts'
 import { isMediaFile, playerUrl } from '../../lib/notion/look.ts'
 import type { Block } from '../../lib/notion/types.ts'
+import { Icon } from '../Icon.tsx'
 import { RichText } from './RichText.tsx'
 
 const string = (block: Block) => block.text.map((t) => t.text).join('').trim()
@@ -43,6 +44,7 @@ export function Media({ block }: { block: Block }) {
   const about = [block.type === 'pdf' && 'PDF', block.url && hostOf(block.url)].filter((x) => x && x !== name).join(' · ')
   return (
     <a className="card" href={source} target="_blank" rel="noreferrer">
+      <Icon name={block.url ? 'link' : 'file'} />
       <b>{name}</b>
       {block.name && string(block) && <span>{string(block)}</span>}
       {about && <span className="soft">{about}</span>}

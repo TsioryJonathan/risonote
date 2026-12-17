@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { t } from '../../i18n.ts'
 import { MAX_MESSAGE } from '../../lib/assistant/request.ts'
 import type { LightCourse } from '../../lib/light.ts'
+import { Icon } from '../Icon.tsx'
 import { SourceLinks } from './Answer.tsx'
 import { Assistant, ideasFor, type Demand, type Mode, type Place } from './Assistant.tsx'
 
@@ -53,7 +54,7 @@ export function BubbleProvider({ enabled, courses, children }: { enabled: boolea
               <div className="ptop">
                 <b>{t.assistant.title}</b>
                 <span className="soft">{place.lesson?.title ?? place.course ?? t.quiz.all}</span>
-                <button type="button" className="link" onClick={close}>{t.assistant.close}</button>
+                <button type="button" className="iconbtn" aria-label={t.assistant.close} title={t.assistant.close} onClick={close}><Icon name="close" /></button>
               </div>
               <SourceLinks value={links}>
                 <Assistant courses={courses.map((c) => c.code)} place={place} demand={demand} />
@@ -61,12 +62,8 @@ export function BubbleProvider({ enabled, courses, children }: { enabled: boolea
             </section>
           )}
           {!open && (
-            <button ref={button} type="button" className="bubble" aria-label={t.assistant.open} onClick={() => ask(demand.mode)}>
-              <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 6h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H15l-7 6v-6H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
-                <path d="M10 12h12M10 17h7" />
-              </svg>
-              <span>{t.assistant.title}</span>
+            <button ref={button} type="button" className="bubble" aria-label={t.assistant.open} title={t.assistant.open} onClick={() => ask(demand.mode)}>
+              <Icon name="chat" />
             </button>
           )}
         </>
@@ -95,11 +92,11 @@ export function AskHere({ place }: { place: Place }) {
       <h2 id="ask-title">{place.lesson ? t.assistant.askLesson : t.assistant.askCourse}</h2>
       <form onSubmit={submit}>
         <input value={text} onChange={(e) => setText(e.target.value)} maxLength={MAX_MESSAGE} placeholder={t.assistant.write} aria-label={t.assistant.yourQuestion} autoComplete="off" />
-        <button className="btn" disabled={!text.trim()}>{t.assistant.submit}</button>
+        <button className="btn" disabled={!text.trim()}><Icon name="send" />{t.assistant.submit}</button>
       </form>
       <div className="sw">
         {ideasFor(place).map((idea) => <button key={idea} type="button" onClick={() => open('chat', idea)}>{idea}</button>)}
-        <button type="button" onClick={() => open('oral')}>{t.assistant.quizMe}</button>
+        <button type="button" onClick={() => open('oral')}><Icon name="mic" />{t.assistant.quizMe}</button>
       </div>
     </section>
   )

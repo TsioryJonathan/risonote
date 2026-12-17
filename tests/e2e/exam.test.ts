@@ -14,8 +14,8 @@ test('the exam page gives questions but no answer', async () => {
 test('the exam is offered on the home page and on its course only', async () => {
   const page = async (path: string) => (await signedIn(path)).text()
   assert.match(await page('/'), /href="\/exam"/)
-  assert.match(await page('/courses/cs1'), /href="\/exam"/)
-  assert.doesNotMatch(await page('/courses/mem1'), /href="\/exam"/)
+  assert.match(await page('/courses/cs1'), /Mock exam</)
+  assert.doesNotMatch(await page('/courses/mem1'), /Mock exam</)
 })
 
 test('marking is closed without a session', async () => {

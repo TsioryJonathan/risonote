@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { t } from '../i18n.ts'
 import { search } from '../app/(site)/actions.ts'
 import type { Hit } from '../lib/search.ts'
+import { Icon } from './Icon.tsx'
 
 export function Search() {
   const [query, setQuery] = useState('')
@@ -46,6 +47,7 @@ export function Search() {
   return (
     <div className="find" ref={box} onKeyDown={(e) => e.key === 'Escape' && setHits(null)}>
       <form role="search" onSubmit={(e) => { e.preventDefault(); if (Array.isArray(hits) && hits[0]) router.push(hits[0].href) }}>
+        <Icon name="search" />
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.search.label} aria-label={t.search.label} autoComplete="off" />
       </form>
       {hits && (

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { AskHere } from '../../../../components/assistant/Bubble.tsx'
 import { ContentError } from '../../../../components/ContentError.tsx'
+import { Icon } from '../../../../components/Icon.tsx'
 import { CourseBar, LessonStatus } from '../../../../components/Status.tsx'
 import { t } from '../../../../i18n.ts'
 import { EXAMS } from '../../../../lib/exams.ts'
@@ -25,12 +26,12 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      <nav className="crumb" aria-label={t.breadcrumb}><Link href="/">{t.home}</Link><span>/</span><span>{course.code}</span></nav>
+      <nav className="crumb" aria-label={t.breadcrumb}><Link href="/"><Icon name="back" />{t.home}</Link></nav>
       <h1>{course.title || course.code}</h1>
       <div style={{ maxWidth: 360 }}><CourseBar code={course.code} questions={questions} /></div>
       <div className="acts">
-        {questions.length > 0 && <Link className="btn" href={`/quiz?course=${slug}`}>{t.course.quiz}</Link>}
-        {EXAMS.some((e) => e.course === course.code) && <Link className="btn alt" href="/exam">{t.exam.title}</Link>}
+        {questions.length > 0 && <Link className="btn" href={`/quiz?course=${slug}`}><Icon name="quiz" />{t.course.quiz}</Link>}
+        {EXAMS.some((e) => e.course === course.code) && <Link className="btn alt" href="/exam"><Icon name="exam" />{t.exam.title}</Link>}
       </div>
       <h2>{t.course.lessons}</h2>
       {course.lessons.length === 0 && <p>{t.course.empty}</p>}

@@ -6,6 +6,7 @@ import { t } from '../../i18n.ts'
 import { buildQuiz, type Count, type Question } from '../../lib/quiz.ts'
 import { quizReducer, startRun, type RunState } from '../../lib/quiz-run.ts'
 import { ExplainButton } from '../assistant/ExplainButton.tsx'
+import { Icon } from '../Icon.tsx'
 import { useProgress } from '../ProgressProvider.tsx'
 
 type Props = { questions: Question[]; links: Record<string, string>; course: string | null; lesson: { id: string; title: string } | null; review: boolean; assistant: boolean }
@@ -55,7 +56,7 @@ function Setup({ questions, missed, course, lesson, review, assistant, onStart }
                 ))}
               </div>
             </fieldset>
-            <div><button className="btn">{t.quiz.start}</button></div>
+            <div><button className="btn">{t.quiz.start}<Icon name="next" /></button></div>
           </>
         ) : <p>{scope === 'review' ? t.quiz.nothingToReview : t.quiz.empty}</p>}
       </form>
@@ -95,7 +96,7 @@ function WriteQuestions({ course, lessonId, onStart }: { course: string | null; 
     <section className="ai">
       <h2>{t.assistant.newTitle}</h2>
       <p>{t.assistant.newIntro}</p>
-      <div className="acts"><button type="button" className="btn alt" disabled={busy} onClick={write}>{busy ? t.assistant.newBusy : t.assistant.newButton}</button></div>
+      <div className="acts"><button type="button" className="btn alt" disabled={busy} onClick={write}><Icon name="pencil" />{busy ? t.assistant.newBusy : t.assistant.newButton}</button></div>
       {error && <p className="error" role="alert">{error}</p>}
     </section>
   )
@@ -151,7 +152,7 @@ function Run({ first, links, assistant, onQuit }: { first: RunState; links: Reco
           </details>
         ))}
         <div className="acts">
-          {wrong.length > 0 && <button className="btn" onClick={() => dispatch({ type: 'redo' })}>{t.quiz.redo}</button>}
+          {wrong.length > 0 && <button className="btn" onClick={() => dispatch({ type: 'redo' })}><Icon name="redo" />{t.quiz.redo}</button>}
           <button className="btn alt" onClick={onQuit}>{t.quiz.another}</button>
           <Link className="btn alt" href="/">{t.backHome}</Link>
         </div>
@@ -165,7 +166,7 @@ function Run({ first, links, assistant, onQuit }: { first: RunState; links: Reco
     <div className="quiz">
       <div className="qtop">
         <span>{t.quiz.position(i + 1, items.length)} <span className="soft">· {question.course}</span></span>
-        <button type="button" className="link" onClick={onQuit}>{t.quiz.quit}</button>
+        <button type="button" className="link" onClick={onQuit}><Icon name="close" />{t.quiz.quit}</button>
       </div>
       <div className="bar" aria-hidden="true"><i style={{ width: `${((i + (picked === null ? 0 : 1)) / items.length) * 100}%` }} /></div>
       {question.ai && <p className="tag ko aitag">{t.assistant.aiQuestion}</p>}
@@ -176,8 +177,8 @@ function Run({ first, links, assistant, onQuit }: { first: RunState; links: Reco
         return (
           <button key={option.text} type="button" className={`opt${state}`} disabled={picked !== null} onClick={() => answer(k)}>
             <kbd>{k + 1}</kbd><span>{option.text}</span>
-            {state === ' ok' && <em>{t.quiz.rightAnswer}</em>}
-            {state === ' ko' && <em>{t.quiz.yourAnswer}</em>}
+            {state === ' ok' && <em><Icon name="check" />{t.quiz.rightAnswer}</em>}
+            {state === ' ko' && <em><Icon name="close" />{t.quiz.yourAnswer}</em>}
           </button>
         )
       })}
@@ -186,8 +187,8 @@ function Run({ first, links, assistant, onQuit }: { first: RunState; links: Reco
           <>
             <p className="why" role="status"><strong>{right ? t.quiz.right : t.quiz.wrong}</strong> {question.why}</p>
             <div className="acts">
-              <button ref={next} className="btn" onKeyDown={(e) => e.repeat && e.preventDefault()} onClick={() => dispatch({ type: 'next' })}>{i + 1 < items.length ? t.quiz.next : t.quiz.result}</button>
-              {links[question.id] && <a className="btn alt" href={links[question.id]} target="_blank" rel="noreferrer">{t.quiz.seeLesson}</a>}
+              <button ref={next} className="btn" onKeyDown={(e) => e.repeat && e.preventDefault()} onClick={() => dispatch({ type: 'next' })}>{i + 1 < items.length ? t.quiz.next : t.quiz.result}<Icon name="next" /></button>
+              {links[question.id] && <a className="btn alt" href={links[question.id]} target="_blank" rel="noreferrer"><Icon name="book" />{t.quiz.seeLesson}</a>}
             </div>
             {assistant && !right && !question.ai && <ExplainButton key={question.id} label={t.assistant.explain} request={{ mode: 'explain', questionId: question.id, picked: options[picked].text }} />}
           </>

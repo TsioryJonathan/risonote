@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { t } from '../../i18n.ts'
+import { Icon } from '../Icon.tsx'
 
 type Version = { label: string; source: string; html: string }
 
@@ -29,7 +30,7 @@ export function CodeTabs({ versions, language }: { versions: Version[]; language
           </button>
         ))}
         <span className="lang soft">{language}</span>
-        <button type="button" className="copy" onClick={copy}>{copied}</button>
+        <button type="button" className="copy" onClick={copy}><Icon name={copied === t.code.copied ? 'check' : 'copy'} />{copied}</button>
       </div>
       <div className="source" tabIndex={0} role="region" aria-label={t.code.label(language)} dangerouslySetInnerHTML={{ __html: version.html }} />
     </div>

@@ -4,7 +4,7 @@ const en = {
   home: 'Home',
   backHome: 'Back to home',
   retry: 'Try again',
-  skip: 'Skip to content',
+  skip: 'Skip to content', menu: 'Menu',
   breadcrumb: 'Breadcrumb',
   untitled: 'Untitled',
   introduction: 'Introduction',
@@ -19,7 +19,7 @@ const en = {
   },
   homePage: {
     resume: 'Continue: ', start: 'Start with: ', resumeLesson: 'Continue the lesson', openLesson: 'Open the lesson', quiz: 'Take a quiz',
-    courses: 'My courses', noCourses: 'No course in your Notion folder yet.', read: 'Read', toReview: 'To review', redo: 'Redo these questions',
+    courses: 'My courses', noCourses: 'No course in your Notion folder yet.', read: 'Read', toReview: 'To review', redo: (n: number) => (n === 1 ? 'Redo this question' : `Redo these ${n} questions`),
     questions: (n: number) => `${n} question${n === 1 ? '' : 's'}`,
   },
   course: {
@@ -48,7 +48,7 @@ const en = {
   blocks: { done: 'Done', todo: 'To do', table: 'Table', onlyInNotion: 'This part is only visible in Notion.', open: 'Open in Notion', openPage: (title: string) => `${title}: open in Notion`, linkedPage: 'Open the linked page in Notion', contents: 'In this lesson', video: 'Video', file: 'Open the file', tab: (n: number) => `Tab ${n}` },
   sync: { failed: 'Progress not synced. It is kept on this device.' },
   exam: {
-    title: 'Mock exam', intro: 'Like the real thing: limited time, no help, and the correction at the end. The questions change every time.',
+    title: 'Mock exam', short: 'Exam', intro: 'Like the real thing: limited time, no help, and the correction at the end. The questions change every time.',
     part: (n: number, points: number) => `${n} question${n === 1 ? '' : 's'}, ${points} point${points === 1 ? '' : 's'} each`,
     length: (n: number, minutes: number) => `${n} questions, ${minutes} minutes.`, last: (mark: string) => `Last mark: ${mark}`, start: 'Start the exam',
     leave: 'You can close the page: the exam resumes where you left it, but the clock keeps running.', sent: 'Your open answers are sent to the AI service to be marked.', self: 'You mark your open answers yourself, with a guide and a model answer.',
@@ -61,7 +61,7 @@ const en = {
     model: 'See a model answer', markYourself: 'Compare with the model answer, then mark each point.', met: 'Met', partly: 'Partly', absent: 'Missing', explain: 'Explain the right answer', explainRequest: 'Explain the right answer to me.',
   },
   assistant: {
-    title: 'Assistant', open: 'Open the assistant', close: 'Close', clear: 'Clear', stop: 'Stop', mode: 'Mode', question: 'Question', quizMe: 'Quiz me', scope: 'Search in',
+    title: 'Assistant', open: 'Open the assistant', close: 'Close', clear: 'Clear the conversation', stop: 'Stop', mode: 'Mode', question: 'Question', quizMe: 'Quiz me', scope: 'Search in',
     you: 'You', searching: 'Looking through your notes…', busy: 'Answering', done: 'Answer complete', outside: 'Not from your course', sources: 'Sources in your notes',
     intro: 'Ask anything. I look through your notes and show which lessons I used.', oralIntro: 'I ask an open question, you answer in your own words, then I correct it. Nothing counts in your progress.',
     yourQuestion: 'Your question', yourAnswer: 'Your answer', send: 'Send', answer: 'Answer', ask: 'Ask me a question', next: 'Next question',
@@ -93,7 +93,7 @@ const fr: typeof en = {
   home: 'Accueil',
   backHome: 'Retour à l’accueil',
   retry: 'Réessayer',
-  skip: 'Aller au contenu',
+  skip: 'Aller au contenu', menu: 'Menu',
   breadcrumb: 'Fil d’Ariane',
   untitled: 'Sans titre',
   introduction: 'Introduction',
@@ -106,7 +106,7 @@ const fr: typeof en = {
   search: { label: 'Chercher une notion', none: 'Aucune notion trouvée. Essaie un mot plus court.', failed: 'Recherche impossible pour le moment. Réessaie dans un instant.' },
   homePage: {
     resume: 'Reprendre : ', start: 'Commencer par : ', resumeLesson: 'Continuer la leçon', openLesson: 'Ouvrir la leçon', quiz: 'Faire un quiz',
-    courses: 'Mes cours', noCourses: 'Aucun cours dans ton dossier Notion pour le moment.', read: 'Lire', toReview: 'À revoir', redo: 'Refaire ces questions',
+    courses: 'Mes cours', noCourses: 'Aucun cours dans ton dossier Notion pour le moment.', read: 'Lire', toReview: 'À revoir', redo: (n) => (n > 1 ? `Refaire ces ${n} questions` : 'Refaire cette question'),
     questions: (n) => `${n} question${n > 1 ? 's' : ''}`,
   },
   course: { title: 'Cours', lessons: 'Leçons', lessonsOf: (code) => `Leçons de ${code}`, empty: 'Aucune note dans ce cours pour le moment.', quiz: 'Quiz sur ce cours' },
@@ -133,7 +133,7 @@ const fr: typeof en = {
   blocks: { done: 'Fait', todo: 'À faire', table: 'Tableau', onlyInNotion: 'Contenu visible seulement dans Notion.', open: 'Ouvrir dans Notion', openPage: (title) => `${title} : ouvrir dans Notion`, linkedPage: 'Ouvrir la page liée dans Notion', contents: 'Dans cette leçon', video: 'Vidéo', file: 'Ouvrir le fichier', tab: (n) => `Onglet ${n}` },
   sync: { failed: 'Progression non synchronisée. Elle est gardée sur cet appareil.' },
   exam: {
-    title: 'Examen blanc', intro: 'Comme le jour J : un temps limité, pas d’aide, et la correction à la fin. Les questions changent à chaque fois.',
+    title: 'Examen blanc', short: 'Examen', intro: 'Comme le jour J : un temps limité, pas d’aide, et la correction à la fin. Les questions changent à chaque fois.',
     part: (n, points) => `${n} question${n > 1 ? 's' : ''} à ${points} point${points > 1 ? 's' : ''}`,
     length: (n, minutes) => `${n} questions, ${minutes} minutes.`, last: (mark) => `Dernière note : ${mark}`, start: 'Commencer l’examen',
     leave: 'Tu peux fermer la page : l’examen reprend où tu en étais, mais le temps continue.', sent: 'Tes réponses ouvertes sont envoyées au service d’IA pour être corrigées.', self: 'Tu corriges toi-même tes réponses ouvertes, avec un barème et une réponse modèle.',
@@ -146,7 +146,7 @@ const fr: typeof en = {
     model: 'Voir une réponse modèle', markYourself: 'Compare avec la réponse modèle, puis note chaque point.', met: 'Atteint', partly: 'En partie', absent: 'Manquant', explain: 'Expliquer la bonne réponse', explainRequest: 'Explique-moi la bonne réponse.',
   },
   assistant: {
-    title: 'Assistant', open: 'Ouvrir l’assistant', close: 'Fermer', clear: 'Effacer', stop: 'Arrêter', mode: 'Mode', question: 'Question', quizMe: 'M’interroger', scope: 'Chercher dans',
+    title: 'Assistant', open: 'Ouvrir l’assistant', close: 'Fermer', clear: 'Effacer la conversation', stop: 'Arrêter', mode: 'Mode', question: 'Question', quizMe: 'M’interroger', scope: 'Chercher dans',
     you: 'Toi', searching: 'Je cherche dans tes cours…', busy: 'Réponse en cours', done: 'Réponse terminée', outside: 'Hors de ton cours', sources: 'Sources dans tes cours',
     intro: 'Pose ta question. Je cherche dans tes cours et j’indique les leçons utilisées.', oralIntro: 'Je te pose une question ouverte, tu réponds avec tes mots, puis je corrige. Rien n’est compté dans ta progression.',
     yourQuestion: 'Ta question', yourAnswer: 'Ta réponse', send: 'Envoyer', answer: 'Répondre', ask: 'Pose-moi une question', next: 'Question suivante',

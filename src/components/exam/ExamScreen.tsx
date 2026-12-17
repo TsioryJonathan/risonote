@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { locale, t } from '../../i18n.ts'
 import { draw, gradeSelf, MAX_ANSWER, scoreOn20, type Drawn, type Grading, type Part, type Plan, type PublicItem } from '../../lib/exam.ts'
 import { ExplainButton } from '../assistant/ExplainButton.tsx'
+import { Icon } from '../Icon.tsx'
 import { useProgress } from '../ProgressProvider.tsx'
 
 type ViewItem = Omit<PublicItem, 'code'> & { code: { label: string; html: string }[] }
@@ -88,7 +89,7 @@ function Setup({ exams, assistant, onStart }: { exams: ExamView[]; assistant: bo
               })}
             </ul>
             <p>{t.exam.length(total, exam.minutes)} {last && <strong>{t.exam.last(on20(Number(last)))}</strong>}</p>
-            <div className="acts"><button type="button" className="btn" onClick={() => onStart(exam)}>{t.exam.start}</button></div>
+            <div className="acts"><button type="button" className="btn" onClick={() => onStart(exam)}>{t.exam.start}<Icon name="next" /></button></div>
           </section>
         )
       })}
@@ -145,7 +146,7 @@ function Sitting({ exam, attempt, update }: Running) {
     <div className="exam">
       <div className="exambar">
         <span className={seconds < 300 ? 'clock late' : 'clock'} role="timer" aria-label={t.exam.left}>
-          {String(Math.floor(seconds / 60)).padStart(2, '0')}:{String(seconds % 60).padStart(2, '0')}
+          <Icon name="clock" />          {String(Math.floor(seconds / 60)).padStart(2, '0')}:{String(seconds % 60).padStart(2, '0')}
         </span>
         <nav aria-label={t.exam.questions}>
           {drawn.map((d, i) => (
@@ -153,7 +154,7 @@ function Sitting({ exam, attempt, update }: Running) {
               aria-label={t.exam.question(i + 1, isDone(attempt, d.id))} onClick={() => go(i)}>{i + 1}</button>
           ))}
         </nav>
-        <button type="button" className="btn alt" onClick={() => setAsking(true)}>{t.exam.handIn}</button>
+        <button type="button" className="btn alt" onClick={() => setAsking(true)}><Icon name="check" />{t.exam.handIn}</button>
       </div>
 
       {asking && (
@@ -188,9 +189,9 @@ function Sitting({ exam, attempt, update }: Running) {
       )}
 
       <div className="acts">
-        {at > 0 && <button type="button" className="btn alt" onClick={() => go(at - 1)}>{t.exam.previous}</button>}
+        {at > 0 && <button type="button" className="btn alt" onClick={() => go(at - 1)}><Icon name="back" />{t.exam.previous}</button>}
         {at + 1 < drawn.length
-          ? <button type="button" className="btn" onClick={() => go(at + 1)}>{t.exam.next}</button>
+          ? <button type="button" className="btn" onClick={() => go(at + 1)}>{t.exam.next}<Icon name="next" /></button>
           : <button type="button" className="btn" onClick={() => { setAsking(true); scrollTo(0, 0) }}>{t.exam.finish}</button>}
       </div>
     </div>
@@ -282,7 +283,7 @@ function Report({ exam, attempt, assistant, update, onNew }: Running & { assista
       {complete && lessons.length > 0 && (
         <p>{t.exam.review}{lessons.map(([href, title], i) => <span key={href}>{i > 0 && ', '}<Link className="link" href={href}>{title}</Link></span>)}</p>
       )}
-      <div className="acts"><button type="button" className="btn" onClick={onNew}>{t.exam.again}</button><Link className="btn alt" href="/">{t.backHome}</Link></div>
+      <div className="acts"><button type="button" className="btn" onClick={onNew}><Icon name="redo" />{t.exam.again}</button><Link className="btn alt" href="/">{t.backHome}</Link></div>
 
       {drawn.map((d, i) => {
         const item = itemOf(d.id)

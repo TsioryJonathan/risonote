@@ -16,6 +16,7 @@ In short: you already wrote the notes. Now you might actually reread them :)
 > The idea came from [@colombefioren](https://github.com/colombefioren). Thank you! Every quiz you fail here is a little bit her fault ;)
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Try it in two minutes](#try-it-in-two-minutes)
 - [Connect your notes](#connect-your-notes)
 - [Structure your notes](#structure-your-notes)
@@ -41,6 +42,15 @@ In short: you already wrote the notes. Now you might actually reread them :)
 - **An assistant that knows your course** (optional). Ask a question, take an oral exam, have a mistake explained, or get new questions. It cites your lessons and sets apart what comes from elsewhere. Yes, it did read the whole chapter.
 - **Private.** One password, signed sessions, and nothing readable without them.
 - **Search** that ignores accents, **dark mode** for the night before the exam, a phone layout, and an interface in **English or French**.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Home page with three courses](docs/screenshots/home.png) **Home.** Pick up where you left off | ![A lesson next to its list of lessons](docs/screenshots/lesson.png) **A lesson.** Icons show what is read, learned or to review |
+| ![A quiz question](docs/screenshots/quiz.png) **A quiz.** Keys 1 to 4 work too | ![Home page in dark mode](docs/screenshots/dark.png) **Dark mode.** For when the exam is tomorrow |
+
+<img src="docs/screenshots/phone.png" width="260" alt="A lesson on a phone">
 
 ## Try it in two minutes
 
@@ -290,6 +300,7 @@ Notion ──read──> split into lessons ──cache, 5 min──> pages ─�
 | `src/lib/quiz.ts`, `src/lib/quiz-run.ts` | Drawing questions and running a quiz |
 | `src/lib/exam.ts`, `src/components/exam/` | Drawing, sitting and marking a mock exam |
 | `src/lib/assistant/`, `src/components/assistant/` | The assistant: passages, search, prompts, checks and screens |
+| `src/components/Logo.tsx`, `src/components/Icon.tsx` | The logo and every icon, drawn for Risonote |
 | `src/lib/progress.ts` | Merging progress between devices |
 | `src/lib/progress-store.ts` | The only file that writes to Notion |
 

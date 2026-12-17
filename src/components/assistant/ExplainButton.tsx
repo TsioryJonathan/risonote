@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../../i18n.ts'
 import { askAssistant, type Source } from '../../lib/assistant/events.ts'
+import { Icon } from '../Icon.tsx'
 import { Answer } from './Answer.tsx'
 
 /** `request` is what the assistant route receives, and `label` what the button says. */
@@ -37,7 +38,7 @@ export function ExplainButton({ request, label }: { request: object; label: stri
     <div className="explain">
       {state !== 'done' && (
         <button type="button" className="btn alt" disabled={state === 'busy'} onClick={explain}>
-          {state === 'busy' ? t.assistant.searching : error ? t.assistant.explainAgain : label}
+          <Icon name="idea" />{state === 'busy' ? t.assistant.searching : error ? t.assistant.explainAgain : label}
         </button>
       )}
       {text && <Answer text={text} sources={sources} />}

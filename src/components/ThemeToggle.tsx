@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { t } from '../i18n.ts'
+import { Icon } from './Icon.tsx'
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false)
@@ -17,5 +18,5 @@ export function ThemeToggle() {
       // Blocked storage: the choice lasts until the page is closed.
     }
   }
-  return <button type="button" className="theme" onClick={toggle}>{dark ? t.theme.light : t.theme.dark}</button>
+  return <button type="button" className="theme" onClick={toggle} aria-label={dark ? t.theme.light : t.theme.dark} title={dark ? t.theme.light : t.theme.dark}><Icon name={dark ? 'sun' : 'moon'} /></button>
 }

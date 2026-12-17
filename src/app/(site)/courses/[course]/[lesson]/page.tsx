@@ -4,9 +4,12 @@ import { notFound } from 'next/navigation'
 import { AskHere } from '../../../../../components/assistant/Bubble.tsx'
 import { Blocks } from '../../../../../components/blocks/Blocks.tsx'
 import { ContentError } from '../../../../../components/ContentError.tsx'
+import { Icon } from '../../../../../components/Icon.tsx'
 import { ReadMarker } from '../../../../../components/ReadMarker.tsx'
 import { t } from '../../../../../i18n.ts'
+import { LessonMark } from '../../../../../components/Status.tsx'
 import { requireSession } from '../../../../../lib/guard.ts'
+import { lightQuestion } from '../../../../../lib/light.ts'
 import { getContent } from '../../../../../lib/notion/content.ts'
 import { QUESTIONS } from '../../../../../lib/questions.ts'
 import { isAbout } from '../../../../../lib/quiz.ts'
@@ -26,16 +29,17 @@ export default async function LessonPage({ params }: Props) {
   const lesson = course.lessons[i]
   const previous = course.lessons[i - 1]
   const next = course.lessons[i + 1]
-  const hasQuestions = QUESTIONS.some((q) => q.course === course.code && isAbout(q, lesson))
+  const questions = QUESTIONS.filter((q) => q.course === course.code).map(lightQuestion)
+  const hasQuestions = questions.some((q) => isAbout(q, lesson))
 
   const list = course.lessons.map((l) => (
-    <Link key={l.id} href={`/courses/${slug}/${l.id}`} aria-current={l === lesson ? 'page' : undefined}>{l.title}</Link>
+    <Link key={l.id} href={`/courses/${slug}/${l.id}`} aria-current={l === lesson ? 'page' : undefined}><span>{l.title}</span><LessonMark lesson={{ id: l.id, title: l.title }} questions={questions} /></Link>
   ))
 
   return (
     <>
       <nav className="crumb" aria-label={t.breadcrumb}>
-        <Link href="/">{t.home}</Link><span>/</span><Link href={`/courses/${slug}`}>{course.code}</Link><span>/</span><span>{lesson.title}</span>
+        <Link href={`/courses/${slug}`}><Icon name="back" />{course.title || course.code}</Link>
       </nav>
       <div className="lesson">
         <nav className="toc" aria-label={t.course.lessons}>
@@ -48,11 +52,11 @@ export default async function LessonPage({ params }: Props) {
           <p className="soft">{t.lesson.position(i + 1, course.lessons.length)}</p>
           <div className="note"><Blocks blocks={lesson.blocks} pageUrl={lesson.url} /></div>
           <ReadMarker lessonId={lesson.id} />
-          {hasQuestions && <div className="acts"><Link className="btn" href={`/quiz?course=${slug}&lesson=${lesson.id}`}>{t.lesson.test}</Link></div>}
+          {hasQuestions && <div className="acts"><Link className="btn" href={`/quiz?course=${slug}&lesson=${lesson.id}`}><Icon name="quiz" />{t.lesson.test}</Link></div>}
           <AskHere key={lesson.id} place={{ course: course.code, lesson: { id: lesson.id, title: lesson.title } }} />
           <div className="pn">
-            {previous && <Link href={`/courses/${slug}/${previous.id}`}>{t.lesson.previous(previous.title)}</Link>}
-            {next ? <Link href={`/courses/${slug}/${next.id}`}>{t.lesson.next(next.title)}</Link> : <Link href={`/courses/${slug}`}>{t.lesson.back}</Link>}
+            {previous && <Link href={`/courses/${slug}/${previous.id}`}><Icon name="back" /><span>{t.lesson.previous(previous.title)}</span></Link>}
+            {next ? <Link href={`/courses/${slug}/${next.id}`}><span>{t.lesson.next(next.title)}</span><Icon name="next" /></Link> : <Link href={`/courses/${slug}`}><span>{t.lesson.back}</span><Icon name="next" /></Link>}
           </div>
         </article>
       </div>

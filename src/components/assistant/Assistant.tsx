@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { t } from '../../i18n.ts'
 import { askAssistant, type Source } from '../../lib/assistant/events.ts'
 import { MAX_MESSAGE } from '../../lib/assistant/request.ts'
+import { Icon } from '../Icon.tsx'
 import { Answer } from './Answer.tsx'
 
 export type Mode = 'chat' | 'oral'
@@ -157,11 +158,11 @@ export function Assistant({ courses, place, demand }: Props) {
     <div className="chat">
       <div className="controls">
         <div className="sw" role="group" aria-label={t.assistant.mode}>
-          <button type="button" aria-pressed={mode === 'chat'} disabled={busy} onClick={() => change('chat')}>{t.assistant.question}</button>
-          <button type="button" aria-pressed={mode === 'oral'} disabled={busy} onClick={() => change('oral')}>{t.assistant.quizMe}</button>
+          <button type="button" aria-pressed={mode === 'chat'} disabled={busy} onClick={() => change('chat')}><Icon name="chat" />{t.assistant.question}</button>
+          <button type="button" aria-pressed={mode === 'oral'} disabled={busy} onClick={() => change('oral')}><Icon name="mic" />{t.assistant.quizMe}</button>
         </div>
         <label><span>{t.assistant.scope}</span> <select aria-label={t.assistant.scope} value={scope} disabled={busy} onChange={(e) => setScope(e.target.value)}>{scopes.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
-        {turns.length > 0 && !busy && <button type="button" className="link" onClick={() => { save(mode, []); setError('') }}>{t.assistant.clear}</button>}
+        {turns.length > 0 && !busy && <button type="button" className="iconbtn" aria-label={t.assistant.clear} title={t.assistant.clear} onClick={() => { save(mode, []); setError('') }}><Icon name="trash" /></button>}
       </div>
 
       <div className="talk">
@@ -170,7 +171,7 @@ export function Assistant({ courses, place, demand }: Props) {
             {mode === 'chat' ? (
               <>
                 <p>{t.assistant.intro}</p>
-                <ul>{ideasFor(place).map((idea) => <li key={idea}><button type="button" className="link" onClick={() => submit(idea)}>{idea}</button></li>)}</ul>
+                <ul>{ideasFor(place).map((idea) => <li key={idea}><button type="button" onClick={() => submit(idea)}>{idea}<Icon name="next" /></button></li>)}</ul>
               </>
             ) : <p>{t.assistant.oralIntro}</p>}
           </div>
@@ -207,8 +208,8 @@ export function Assistant({ courses, place, demand }: Props) {
               }}
             />
             {busy
-              ? <button type="button" className="btn alt" onClick={() => call.current?.abort()}>{t.assistant.stop}</button>
-              : <button className="btn" disabled={!ready || !draft.trim()}>{mode === 'oral' ? t.assistant.answer : t.assistant.send}</button>}
+              ? <button type="button" className="btn alt" onClick={() => call.current?.abort()}><Icon name="stop" />{t.assistant.stop}</button>
+              : <button className="btn" disabled={!ready || !draft.trim()}><Icon name="send" />{mode === 'oral' ? t.assistant.answer : t.assistant.send}</button>}
           </form>
         )}
         <p className="soft fine">{t.assistant.warning}</p>
