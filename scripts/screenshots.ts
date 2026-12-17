@@ -40,7 +40,7 @@ type Result = { data?: string; exceptionDetails?: object }
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 async function pageAddress(): Promise<string> {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 240; i++) {
     const pages = await fetch('http://localhost:9222/json').then((r) => r.json() as Promise<{ type: string; webSocketDebuggerUrl: string }[]>).catch(() => [])
     const page = pages.find((p) => p.type === 'page')
     if (page) return page.webSocketDebuggerUrl
