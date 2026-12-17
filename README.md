@@ -11,6 +11,10 @@
 
 Risonote turns a Notion folder into a private website for revising. You keep writing your notes in Notion. The site splits them into lessons, shows them in a calm two-ink design, quizzes you, and remembers what you know on every device. An optional AI assistant answers from your own notes and shows its sources.
 
+In short: you already wrote the notes. Now you might actually reread them :)
+
+> The idea came from [@colombefioren](https://github.com/colombefioren). Thank you! Every quiz you fail here is a little bit her fault ;)
+
 - [Features](#features)
 - [Try it in two minutes](#try-it-in-two-minutes)
 - [Connect your notes](#connect-your-notes)
@@ -23,6 +27,7 @@ Risonote turns a Notion folder into a private website for revising. You keep wri
 - [How it works](#how-it-works)
 - [Security and limits](#security-and-limits)
 - [Contributing](#contributing)
+- [Thanks](#thanks)
 
 ## Features
 
@@ -33,9 +38,9 @@ Risonote turns a Notion folder into a private website for revising. You keep wri
 - **Quizzes.** By course, by lesson, or only the questions you missed, with an explanation after each answer. Playable with the keyboard.
 - **Mock exam.** A timed paper drawn from your own bank: choices, code to read and open questions, with a mark out of 20 and the lessons to read again. The assistant marks the open answers, or you do it yourself with a guide.
 - **Synced progress.** Answers are saved on the device first, then in a Notion database, so it works offline and follows you from laptop to phone.
-- **An assistant that knows your course** (optional). Ask a question, take an oral exam, have a mistake explained, or get new questions. It cites your lessons and sets apart what comes from elsewhere.
+- **An assistant that knows your course** (optional). Ask a question, take an oral exam, have a mistake explained, or get new questions. It cites your lessons and sets apart what comes from elsewhere. Yes, it did read the whole chapter.
 - **Private.** One password, signed sessions, and nothing readable without them.
-- **Search** that ignores accents, **dark mode**, a phone layout, and an interface in **English or French**.
+- **Search** that ignores accents, **dark mode** for the night before the exam, a phone layout, and an interface in **English or French**.
 
 ## Try it in two minutes
 
@@ -48,7 +53,7 @@ npm install
 SITE_PASSWORD=demo SESSION_SECRET=demo DEMO_NOTES=1 npm run dev
 ```
 
-Open <http://localhost:3000> and sign in with `demo`.
+Open <http://localhost:3000> and sign in with `demo`. Very secure, we know :)
 
 ## Connect your notes
 
@@ -90,7 +95,7 @@ Then copy `.env.example` to `.env.local`, fill it in, and run `npm run dev`.
 
 ## Structure your notes
 
-There is nothing to tag or import: the site reads the shape of your pages.
+There is nothing to tag or import: the site reads the shape of your pages. If your notes are a mess, it will be a very faithful mess :)
 
 ### A page to copy
 
@@ -193,7 +198,7 @@ Questions are JSON files in `content/quiz`. Add yours, then import them in [`src
 | `wrong` | One to three wrong answers |
 | `code` | Optional code shown under the question |
 
-`npm test` checks your questions, including one thing that is easy to miss: whether the right answer gives itself away by being too often the longest or the shortest.
+`npm test` checks your questions, including one thing that is easy to miss: whether the right answer gives itself away by being too often the longest or the shortest. We all know that trick ;)
 
 If your questions are private, keep your copy of this repository private too.
 
@@ -246,7 +251,7 @@ AI_BASE_URL=https://api.example.com/v1
 AI_MODEL=the-model-name
 ```
 
-Your questions and the passages needed to answer them are sent to that service, and it bills you. Hidden pages are never sent. The assistant can be wrong, so check your lesson.
+Your questions and the passages needed to answer them are sent to that service, and it bills you. Hidden pages are never sent. The assistant can be wrong, so check your lesson. "The AI told me" has never convinced a teacher.
 
 ## Configuration
 
@@ -314,7 +319,12 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Bug reports, translations and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, translations and pull requests are welcome, and so is fixing a typo instead of revising. We won't tell. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Thanks
+
+- [@colombefioren](https://github.com/colombefioren), who had the idea in the first place :)
+- You, for reading a README to the very end. Now close this tab and go revise!
 
 ## License
 
