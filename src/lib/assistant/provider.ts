@@ -49,8 +49,8 @@ export async function* streamText(messages: Prompt, signal: AbortSignal): AsyncG
 }
 
 /** Returns null when the answer is not valid JSON. */
-export async function askJson(messages: Prompt, maxTokens: number, signal: AbortSignal): Promise<unknown> {
-  const response = await call(messages, { max_tokens: maxTokens, temperature: 0.4, response_format: { type: 'json_object' } }, signal)
+export async function askJson(messages: Prompt, maxTokens: number, signal: AbortSignal, temperature = 0.4): Promise<unknown> {
+  const response = await call(messages, { max_tokens: maxTokens, temperature, response_format: { type: 'json_object' } }, signal)
   const body = (await response.json()) as { error?: unknown; choices?: { message?: { content?: string } }[]; usage?: Usage }
   if (body.error) throw errorFor(500)
   logUsage('json', body.usage)

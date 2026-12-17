@@ -15,7 +15,8 @@ createServer(async (request, response) => {
 
   if (!stream) {
     const question = { question: 'What does a clear name do?', answer: 'It saves guessing', wrong: ['It makes the code run faster', 'It hides a bug', 'It replaces the tests'], why: 'It says what the thing is for.', source: 1 }
-    const content = system.includes('"words"') ? { words: ['drum', 'stencil'] } : { questions: [question, { ...question, question: 'Other?', source: 99 }] }
+    const marks = { criteria: Array(last.includes('INCOMPLETE') ? 1 : 3).fill({ mark: 0.5, comment: 'A little vague.' }), summary: 'Be more precise.' }
+    const content = system.includes('You mark one open question') ? marks : system.includes('"words"') ? { words: ['drum', 'stencil'] } : { questions: [question, { ...question, question: 'Other?', source: 99 }] }
     return response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }], usage: { prompt_tokens: 1, completion_tokens: 1 } }))
   }
   response.writeHead(200, { 'Content-Type': 'text/event-stream' })

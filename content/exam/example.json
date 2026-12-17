@@ -1,0 +1,74 @@
+{
+  "id": "cs1",
+  "course": "CS1",
+  "title": "Writing clear code",
+  "minutes": 15,
+  "parts": [
+    { "part": "A", "title": "Ideas", "points": 1 },
+    { "part": "B", "title": "Reading code", "points": 2 },
+    { "part": "C", "title": "In your own words", "points": 4 }
+  ],
+  "plan": [
+    { "part": "A", "count": 3 },
+    { "part": "B", "count": 2 },
+    { "part": "C", "count": 1 }
+  ],
+  "items": [
+    {
+      "id": "cs1-a1", "part": "A", "type": "choice", "lesson": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "text": "You rename a confusing variable without touching anything else. What have you changed?",
+      "options": ["What the reader understands", "What the program computes", "How fast the program runs", "Which tests have to be rewritten"],
+      "correct": [0],
+      "why": "A rename leaves the behaviour alone. Its whole value is for the next person who reads the code."
+    },
+    {
+      "id": "cs1-a2", "part": "A", "type": "choice", "lesson": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "text": "Which names tell the reader what to expect?",
+      "options": ["daysLate", "isLate()", "data2", "process()"],
+      "correct": [0, 1],
+      "why": "The first gives a quantity and its unit, the second announces a yes or no. The other two could mean anything."
+    },
+    {
+      "id": "cs1-a3", "part": "A", "type": "choice", "lesson": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "text": "Which sign best shows that a function does too much?",
+      "options": ["You need the word \"and\" to describe it", "It is called from several places", "It returns a value", "It takes one parameter"],
+      "correct": [0],
+      "why": "If an honest description needs \"and\", there are two jobs inside, and each could change for its own reason."
+    },
+    {
+      "id": "cs1-a4", "part": "A", "type": "choice", "lesson": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "text": "You split a long function into three small ones. What do you gain?",
+      "options": ["Each step can be tested alone", "Each step gets a name", "The program uses less memory", "Bugs can no longer appear"],
+      "correct": [0, 1],
+      "why": "Small steps can be named and tested separately. Splitting promises nothing about memory, and does not prevent mistakes."
+    },
+    {
+      "id": "cs1-b1", "part": "B", "type": "choice", "lesson": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "text": "What is the main problem for someone who calls this method?",
+      "code": [{ "label": "Grades.java", "language": "java", "source": "double getAverage() {\n    grades.remove(lowest(grades));\n    return sum(grades) / grades.size();\n}" }],
+      "options": ["Calling it twice gives two results", "It should return a whole number", "The division is always wrong", "The method has no comment"],
+      "correct": [0],
+      "why": "The name promises a simple read, but every call removes another grade. The caller cannot guess it."
+    },
+    {
+      "id": "cs1-b2", "part": "B", "type": "choice", "lesson": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "text": "Which jobs are mixed in this function?",
+      "code": [{ "label": "order.ts", "language": "typescript", "source": "function confirm(order: Order) {\n  const total = order.lines.reduce((sum, l) => sum + l.price * l.quantity, 0)\n  database.save({ ...order, total })\n}" }],
+      "options": ["Computing a total", "Storing the order", "Checking the stock", "Sending an email"],
+      "correct": [0, 1],
+      "why": "It computes, then stores. Kept apart, the computation could be tested without a database."
+    },
+    {
+      "id": "cs1-c1", "part": "C", "type": "open", "lesson": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+      "text": "A colleague says: \"Names do not matter, the computer ignores them.\" What do you answer?",
+      "criteria": ["Says that code is written for people to read", "Explains a consequence of a bad name, such as a misunderstanding or a hidden bug", "Gives a concrete example of a better name"],
+      "model": "The computer does ignore names, but people read code far more often than they write it. A vague name makes them guess, and a wrong guess becomes a bug. For example, \"d\" says nothing, while \"daysLate\" gives both the idea and the unit."
+    },
+    {
+      "id": "cs1-c2", "part": "C", "type": "open", "lesson": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "text": "Why is a function that does one thing easier to test? Use an example.",
+      "criteria": ["Says that a single job means fewer cases to prepare", "Explains that a failing test points to one cause", "Gives a concrete example"],
+      "model": "With a single job, a test needs one input and checks one result, and when it fails you know where to look. A function that computes a total can be checked with two prices. If it also saved to a database, every test would need that database, and a failure could come from either part."
+    }
+  ]
+}

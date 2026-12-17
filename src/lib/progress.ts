@@ -1,4 +1,4 @@
-/** key "q:<question>" → ok | ko, "l:<lesson>" → read, "last" → lesson id. */
+/** key "q:<question>" → ok | ko, "l:<lesson>" → read, "e:<exam>" → last mark out of 20, "last" → lesson id. */
 export type Entry = { key: string; value: string; at: number }
 
 export const MAX_BATCH = 20
@@ -9,6 +9,7 @@ function valid(input: unknown): input is Entry {
   if (key.startsWith('q:ai-')) return false // questions written by the assistant never count
   if (/^q:[\w-]{1,64}$/.test(key)) return value === 'ok' || value === 'ko'
   if (/^l:[0-9a-f]{32}$/.test(key)) return value === 'read'
+  if (/^e:[\w-]{1,64}$/.test(key)) return /^(20|1?\d(\.5)?)$/.test(value)
   return key === 'last' && /^[0-9a-f]{32}$/.test(value)
 }
 

@@ -2,10 +2,11 @@ import { t } from '../../../i18n.ts'
 import { askJson, streamText } from '../../../lib/assistant/provider.ts'
 import type { AssistantEvent } from '../../../lib/assistant/events.ts'
 import { doubtsAbout, passagesOf, sample, type Passage } from '../../../lib/assistant/passages.ts'
-import { chatPrompt, explainPrompt, oralAskPrompt, oralCheckPrompt, rewritePrompt } from '../../../lib/assistant/prompts.ts'
+import { chatPrompt, examExplainPrompt, explainPrompt, oralAskPrompt, oralCheckPrompt, rewritePrompt } from '../../../lib/assistant/prompts.ts'
 import { parseRequest, type AssistantRequest, type Message } from '../../../lib/assistant/request.ts'
 import { retrieve } from '../../../lib/assistant/retrieve.ts'
 import { AssistantError, errorFor } from '../../../lib/assistant/stream.ts'
+import { EXAMS } from '../../../lib/exams.ts'
 import { hasSession } from '../../../lib/guard.ts'
 import { getContent } from '../../../lib/notion/content.ts'
 import { QUESTIONS } from '../../../lib/questions.ts'
@@ -44,6 +45,15 @@ async function prepare(request: AssistantRequest, signal: AbortSignal): Promise<
     if (!question?.wrong.includes(request.picked)) throw new AssistantError(t.assistant.errors.gone)
     const passages = retrieve(`${question.text} ${question.answer} ${question.topic}`, all, { course: question.course, limit: 4 })
     return { passages, prompt: explainPrompt(passages, question, request.picked), messages: [{ role: 'user', content: t.assistant.explainRequest }] }
+  }
+
+  if (request.mode === 'exam') {
+    const exam = EXAMS.find((e) => e.id === request.exam)
+    const item = exam?.items.find((i) => i.id === request.item)
+    if (!exam || !item) throw new AssistantError(t.assistant.errors.gone)
+    const answer = item.type === 'open' ? item.model : item.correct.map((i) => item.options[i]).join(' ')
+    const passages = retrieve(`${item.text} ${answer}`, all, { course: exam.course, limit: 5 })
+    return { passages, prompt: examExplainPrompt(passages, item, request.picks, request.answer), messages: [{ role: 'user', content: t.exam.explainRequest }] }
   }
 
   const { mode, messages, course, lessonId, sources } = request

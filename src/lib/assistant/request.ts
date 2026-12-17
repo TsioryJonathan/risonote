@@ -1,7 +1,10 @@
+import { MAX_ANSWER } from '../exam.ts'
+
 export type Message = { role: 'user' | 'assistant'; content: string }
 export type AssistantRequest =
   | { mode: 'chat' | 'oral'; messages: Message[]; course?: string; lessonId?: string; sources: string[] }
   | { mode: 'explain'; questionId: string; picked: string }
+  | { mode: 'exam'; exam: string; item: string; picks: number[]; answer: string }
 
 export const MAX_MESSAGE = 2000
 const MAX_HISTORY = 12
@@ -9,11 +12,17 @@ const MAX_HISTORY = 12
 const short = (value: unknown, max = 100) => (typeof value === 'string' && value.length > 0 && value.length <= max ? value : undefined)
 
 export function parseRequest(input: unknown): AssistantRequest | null {
-  const { mode, messages, course, lessonId, sources, questionId, picked } = (input ?? {}) as Record<string, unknown>
+  const { mode, messages, course, lessonId, sources, questionId, picked, exam, item, picks = [], answer = '' } = (input ?? {}) as Record<string, unknown>
   if (mode === 'explain') {
     const id = short(questionId)
     const choice = short(picked, 300)
     return id && choice ? { mode, questionId: id, picked: choice } : null
+  }
+  if (mode === 'exam') {
+    const examId = short(exam)
+    const itemId = short(item)
+    const picked = Array.isArray(picks) && picks.length <= 10 && picks.every((p) => Number.isInteger(p))
+    return examId && itemId && picked && typeof answer === 'string' && answer.length <= MAX_ANSWER ? { mode, exam: examId, item: itemId, picks, answer } : null
   }
   if ((mode !== 'chat' && mode !== 'oral') || !Array.isArray(messages)) return null
   const history: Message[] = []

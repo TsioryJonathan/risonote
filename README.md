@@ -16,6 +16,7 @@ Risonote turns a Notion folder into a private website for revising. You keep wri
 - [Connect your notes](#connect-your-notes)
 - [Deploy](#deploy)
 - [Write questions](#write-questions)
+- [Write a mock exam](#write-a-mock-exam)
 - [The assistant](#the-assistant)
 - [Configuration](#configuration)
 - [How it works](#how-it-works)
@@ -29,6 +30,7 @@ Risonote turns a Notion folder into a private website for revising. You keep wri
 - **Made for reading.** Headings, lists, to-dos, tables, callouts, toggles, equations, images and highlighted code. Anything else gets a link to Notion instead of disappearing.
 - **Before and after code.** A code block with `// Before` and `// After` comments becomes two tabs.
 - **Quizzes.** By course, by lesson, or only the questions you missed, with an explanation after each answer. Playable with the keyboard.
+- **Mock exam.** A timed paper drawn from your own bank: choices, code to read and open questions, with a mark out of 20 and the lessons to read again. The assistant marks the open answers, or you do it yourself with a guide.
 - **Synced progress.** Answers are saved on the device first, then in a Notion database, so it works offline and follows you from laptop to phone.
 - **An assistant that knows your course** (optional). Ask a question, take an oral exam, have a mistake explained, or get new questions. It cites your lessons and sets apart what comes from elsewhere.
 - **Private.** One password, signed sessions, and nothing readable without them.
@@ -119,15 +121,35 @@ Questions are JSON files in `content/quiz`. Add yours, then import them in [`src
 
 If your questions are private, keep your copy of this repository private too.
 
+## Write a mock exam
+
+An exam is one JSON file in `content/exam/`, listed in [`src/lib/exams.ts`](src/lib/exams.ts). Start from [`example.json`](content/exam/example.json).
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique and permanent: the last mark is attached to it |
+| `course`, `title`, `minutes` | The course code, the name shown, and the time allowed |
+| `parts` | Each part has a letter, a title and the points of one question |
+| `plan` | How many questions to draw from each part. Write more than that, so every sitting is different |
+| `items` | The questions, each with an `id`, a `part`, a `type`, a `lesson` and a `text` |
+
+There are two types of question:
+
+- **`choice`** has `options`, the positions of the `correct` ones counted from 0, an explanation in `why`, and optional `code`. With several right answers, each wrong pick cancels a right one.
+- **`open`** has `criteria`, the points expected, and a `model` answer.
+
+Answers and marking guides are not sent to the browser before the exam is handed in. With `AI_API_KEY`, the assistant marks each criterion and can explain any question. Without it, you compare your answer with the model and mark each point yourself. `npm test` checks your exams too. An empty list in `exams.ts` hides the feature.
+
 ## The assistant
 
-Set `AI_API_KEY` and a chat bubble appears on every page except during quizzes. Leave it empty and nothing of the assistant is shown.
+Set `AI_API_KEY` and a chat bubble appears on every page except during quizzes and exams. Leave it empty and nothing of the assistant is shown.
 
 | You can | How it works |
 |---|---|
 | **Ask a question** | It answers from your notes, with numbered links to the lessons. Anything else goes in a box labelled "Not from your course" |
 | **Be quizzed out loud** | It asks one open question, you answer in your own words, it corrects you and gives a model answer |
 | **Have a mistake explained** | A button after each wrong quiz answer |
+| **Have an exam marked** | It marks each expected point of your open answers, then explains any question |
 | **Get new questions** | Up to five, marked as AI questions and never counted in your progress |
 
 It is a small retrieval-augmented generation (RAG) pipeline with no extra service to run:
@@ -185,6 +207,7 @@ Notion ──read──> split into lessons ──cache, 5 min──> pages ─�
 | `src/lib/notion/` | Reading, splitting and caching the notes, and the demo notes |
 | `src/components/blocks/` | Notion blocks to React |
 | `src/lib/quiz.ts`, `src/lib/quiz-run.ts` | Drawing questions and running a quiz |
+| `src/lib/exam.ts`, `src/components/exam/` | Drawing, sitting and marking a mock exam |
 | `src/lib/assistant/`, `src/components/assistant/` | The assistant: passages, search, prompts, checks and screens |
 | `src/lib/progress.ts` | Merging progress between devices |
 | `src/lib/progress-store.ts` | The only file that writes to Notion |

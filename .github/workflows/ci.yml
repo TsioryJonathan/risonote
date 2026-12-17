@@ -32,7 +32,7 @@ jobs:
       - run: npm run build
       - name: Public files hold no secret and no question
         run: |
-          ! grep -rlE 'ci-password|ci-secret|ci-ai-key|Why do the colours of a risograph' .next/static
+          ! grep -rlE 'ci-password|ci-secret|ci-ai-key|Why do the colours of a risograph|You rename a confusing variable|The computer does ignore names' .next/static
       - name: End-to-end tests
         run: |
           node tests/e2e/fake-ai.ts &

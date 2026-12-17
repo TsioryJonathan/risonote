@@ -26,8 +26,8 @@ export function BubbleProvider({ enabled, courses, children }: { enabled: boolea
   const [demand, setDemand] = useState<Demand>({ id: 0, mode: 'chat' })
   const button = useRef<HTMLButtonElement>(null)
   const place = useMemo(() => placeOf(path, courses), [path, courses])
-  // The assistant has its own page, and during a quiz it would give the answers.
-  const hidden = !enabled || courses.length === 0 || ['/assistant', '/quiz'].includes(path)
+  // The assistant has its own page, and during a quiz or an exam it would give the answers.
+  const hidden = !enabled || courses.length === 0 || ['/assistant', '/quiz', '/exam'].includes(path)
 
   const ask = useCallback<Open>((mode, text) => {
     setDemand((d) => ({ id: d.id + 1, mode, text }))

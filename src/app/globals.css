@@ -150,3 +150,16 @@ main.wrap{padding-bottom:140px}
 .ask{padding:20px 18px}.ask form{flex-direction:column}
 }
 .panel[hidden]{display:none}
+/* mock exam */
+.examcard{margin:28px 0;padding:26px;border:2px solid var(--ink);border-radius:6px;background:var(--sheet)}.examcard h2{margin:0 0 14px}.examcard ul,.parts{list-style:none;margin-bottom:16px}.examcard li,.parts li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.parts{margin-top:26px}.exam{max-width:820px;margin:0 auto}.exam h1{font-size:clamp(1.45rem,3vw,2rem);line-height:1.22;margin:6px 0 22px;text-shadow:none}.exam h1:focus{outline:none}.report>h1{font-size:clamp(2.2rem,6vw,3.4rem);text-shadow:3px 2px 0 var(--ghost)}
+.exambar{position:sticky;top:72px;z-index:2;display:flex;align-items:center;gap:18px;margin-bottom:28px;padding:12px 0;background:var(--paper);border-bottom:2px solid var(--ink)}.exambar nav{flex:1;display:flex;flex-wrap:wrap;gap:6px}.exambar nav button{width:34px;height:34px;border:2px solid var(--ink);border-radius:4px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.exambar nav button:hover{background:var(--tint)}.exambar nav .done{background:var(--act);border-color:var(--act);color:var(--onact)}.exambar nav [aria-current]{outline:3px solid var(--b);outline-offset:2px}.exambar .btn{min-height:44px;padding:0 18px}
+.clock{font:800 1.5rem var(--font-title),sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}.clock.late{background:var(--b);color:var(--i0);padding:2px 8px;border-radius:4px}
+.handin{margin-bottom:28px;padding:20px 24px;border:2px solid var(--ink);border-radius:6px;background:var(--tint)}.handin .acts{margin-top:14px}
+.choices{border:0}label.opt{cursor:pointer}label.opt:hover{background:var(--tint)}label.opt input{flex:none;width:20px;height:20px}label.opt:has(input:checked){background:var(--tint);border-color:var(--b)}label.opt:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}label.opt :focus-visible{outline:none}
+.snippet{padding:9px 20px;font-weight:700}
+.essay{width:100%;padding:16px 18px;border:2px solid var(--ink);border-radius:4px;background:var(--sheet);color:inherit;font:inherit;resize:vertical}
+.answerback{margin-top:56px;padding-top:24px;border-top:2px solid var(--ink)}.rtop{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:16px}.rtop h2{margin:0;font:700 1.2rem/1.4 var(--font-text),sans-serif}
+.report .opt{min-height:0;padding:12px 18px}.criteria{list-style:none;margin:20px 0}.criteria li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.criteria .tag{text-align:center;height:fit-content}.criteria p{margin-top:4px}
+@media(max-width:800px){.exambar{position:static;flex-wrap:wrap;gap:12px}.exambar nav{order:3;flex-basis:100%}.exambar .btn{margin-left:auto}.criteria li{grid-template-columns:1fr;gap:8px}.criteria .tag{width:fit-content}.rtop{flex-direction:column;gap:10px}.examcard{padding:20px 18px}}
+.selfmark{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;border:0}.selfmark legend{margin-bottom:10px;font-weight:700}.selfmark .btn{min-height:44px;padding:0 18px}

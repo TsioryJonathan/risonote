@@ -8,7 +8,7 @@ import { Plate } from './Plate.tsx'
 import { useProgress } from './ProgressProvider.tsx'
 import { CourseBar } from './Status.tsx'
 
-export function HomeView({ courses, questions }: { courses: LightCourse[]; questions: LightQuestion[] }) {
+export function HomeView({ courses, questions, exam }: { courses: LightCourse[]; questions: LightQuestion[]; exam: boolean }) {
   const { ready, get } = useProgress()
   const resume = resumeLesson(courses, get('last'))
   const missed = questions.filter((q) => get(`q:${q.id}`) === 'ko')
@@ -25,6 +25,7 @@ export function HomeView({ courses, questions }: { courses: LightCourse[]; quest
             <div className="acts">
               <Link className="btn" href={`/courses/${resume.course.slug}/${resume.lesson.id}`}>{resume.resumed ? t.homePage.resumeLesson : t.homePage.openLesson}</Link>
               <Link className="btn alt" href="/quiz">{t.homePage.quiz}</Link>
+              {exam && <Link className="btn alt" href="/exam">{t.exam.title}</Link>}
             </div>
           </div>
           <Plate index={courses.indexOf(resume.course)} />
