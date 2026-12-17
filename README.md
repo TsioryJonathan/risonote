@@ -14,6 +14,7 @@ Risonote turns a Notion folder into a private website for revising. You keep wri
 - [Features](#features)
 - [Try it in two minutes](#try-it-in-two-minutes)
 - [Connect your notes](#connect-your-notes)
+- [Structure your notes](#structure-your-notes)
 - [Deploy](#deploy)
 - [Write questions](#write-questions)
 - [Write a mock exam](#write-a-mock-exam)
@@ -53,7 +54,7 @@ Open <http://localhost:3000> and sign in with `demo`.
 
 ### 1. Arrange your pages
 
-Create one root page. Each of its child pages is a course, named `CODE · Title` or `CODE - Title`:
+Create one root page. Each of its child pages is a course:
 
 ```text
 My courses                      <- root page
@@ -63,6 +64,8 @@ My courses                      <- root page
 │   └── Exam notes              <- a lesson (child page)
 └── HIS2 · Modern history
 ```
+
+The site finds the courses and lessons by itself. [Structure your notes](#structure-your-notes) explains how to write them.
 
 ### 2. Create the integration
 
@@ -84,6 +87,66 @@ Inside the root page, create a database with exactly these properties:
 Copy its **data source ID** from the database settings (**Manage data sources**, then **Copy data source ID**) into `NOTION_PROGRESS_SOURCE_ID`. Without it, progress simply stays on each device.
 
 Then copy `.env.example` to `.env.local`, fill it in, and run `npm run dev`.
+
+## Structure your notes
+
+There is nothing to tag or import: the site reads the shape of your pages.
+
+### A page to copy
+
+This is the content of a course page named `BIO1 · Cell biology`, where `#` stands for a Notion heading:
+
+```text
+What this course is about...          <- lesson "Introduction"
+
+# Membranes                           <- lesson "Membranes"
+A membrane separates the cell from its surroundings.
+## Osmosis                            <- a part of the lesson
+Water moves towards the side with more solutes.
+### Example                           <- a smaller part
+A red blood cell bursts in pure water.
+## To check                           <- the assistant never quizzes you on this
+Is the exact pressure part of the exam?
+
+# Energy                              <- lesson "Energy"
+...
+```
+
+### The rules
+
+| In Notion | On the site |
+|---|---|
+| Child page of the root page | A course, named `CODE · Title`. Put a space on each side of the `·` or `-` |
+| Heading 1 in a course | A new lesson, up to the next heading 1 |
+| Child page in a course | A lesson, with the whole page as its content |
+| Text before the first heading 1 | A lesson called "Introduction" |
+| Heading 1 that is only a date, such as `05/10/2026` | A lesson called "Session of 05/10/2026" |
+| Headings 2 and 3 | The parts of a lesson |
+| Lesson with nothing in it | Not shown |
+
+### Tips
+
+- **Use headings 2 often.** They make a lesson easier to read, and the assistant searches your notes part by part.
+- **Show a bad and a good version of some code.** In a single code block, start with a `// Before` line and add an `// After` line further down. They become two tabs. `#` and `--` comments work too.
+- **Isolate what you are unsure about** under a heading that starts with `To check`, `To verify` or `Unsure` (`À vérifier` in French).
+- **Write down what an image shows.** The assistant reads text, not images.
+- **Keep a page private** by adding its ID to `NOTION_HIDDEN_IDS`.
+
+### What does not work
+
+- **Courses or lessons stored in a Notion database.** Only plain pages are read.
+- **A page inside a lesson page.** It appears as a link to Notion, and its content is not read. Use a heading instead.
+- **A heading 1 inside a toggle, a column or a lesson page.** It is shown, but does not start a new lesson.
+- **Renaming a lesson that your questions mention by title.** They lose their link to it. Use its ID instead: the last 32 characters of the link to the page, or of **Copy link to block** for a heading.
+
+### My notes do not show up
+
+| You see | Check |
+|---|---|
+| No course at all | The integration is connected to the root page, and `NOTION_ROOT_PAGE_ID` is the ID of that page |
+| A course without lessons | The course has text, and not only empty headings |
+| An old version | Wait five minutes, then reload the page |
+| No quiz for a course | The `course` field of your questions matches the course code exactly, capitals included |
 
 ## Deploy
 
