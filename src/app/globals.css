@@ -173,7 +173,7 @@ mark{color:inherit;padding:1px 4px;border-radius:3px;box-decoration-break:clone;
 .note [id]{scroll-margin-top:90px}
 .note .fold{border:0;padding:0;max-width:none}.note .fold>summary h2,.note .fold>summary h3,.note .fold>summary h4{display:inline}.note .fold>summary{margin:34px 0 12px}
 .cols{display:grid;gap:28px;margin-bottom:16px}.cols>div>:first-child{margin-top:0}
-.tabs .panel{padding:18px 20px}.tabs .panel>:first-child{margin-top:0}.tabs .panel>:last-child{margin-bottom:0}.tabs .ctop{flex-wrap:wrap}
+.tabs .tabpanel{padding:18px 20px}.tabs .tabpanel>:first-child{margin-top:0}.tabs .tabpanel>:last-child{margin-bottom:0}.tabs .ctop{flex-wrap:wrap}
 .contents{display:grid;gap:6px;margin-bottom:24px}.contents a{text-decoration:underline;text-underline-offset:3px;width:fit-content}.contents a:hover{background:var(--tint)}.contents .in-heading_3{margin-left:1.3em}.contents .in-heading_4{margin-left:2.6em}
 .card{display:grid;gap:2px;max-width:66ch;margin-bottom:16px;padding:14px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--sheet);overflow-wrap:anywhere}.card:hover{background:var(--tint)}
 .note video,.note audio,.player{display:block;width:100%;border:0;border-radius:6px}.player{aspect-ratio:16/9}
