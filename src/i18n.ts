@@ -45,7 +45,7 @@ const en = {
     redo: 'Redo the missed questions', another: 'New quiz',
   },
   code: { before: 'Before', after: 'After', copy: 'Copy', copied: 'Copied', refused: 'Copy refused', label: (language: string) => `${language} code`, terminal: 'Terminal', text: 'Text' },
-  blocks: { done: 'Done', todo: 'To do', table: 'Table', onlyInNotion: 'This part is only visible in Notion.', open: 'Open in Notion', openPage: (title: string) => `${title}: open in Notion` },
+  blocks: { done: 'Done', todo: 'To do', table: 'Table', onlyInNotion: 'This part is only visible in Notion.', open: 'Open in Notion', openPage: (title: string) => `${title}: open in Notion`, linkedPage: 'Open the linked page in Notion', contents: 'In this lesson', video: 'Video', file: 'Open the file', tab: (n: number) => `Tab ${n}` },
   sync: { failed: 'Progress not synced. It is kept on this device.' },
   exam: {
     title: 'Mock exam', intro: 'Like the real thing: limited time, no help, and the correction at the end. The questions change every time.',
@@ -130,7 +130,7 @@ const fr: typeof en = {
     redo: 'Refaire les questions ratées', another: 'Nouveau quiz',
   },
   code: { before: 'Avant', after: 'Après', copy: 'Copier', copied: 'Copié', refused: 'Copie refusée', label: (language) => `Code ${language}`, terminal: 'Terminal', text: 'Texte' },
-  blocks: { done: 'Fait', todo: 'À faire', table: 'Tableau', onlyInNotion: 'Contenu visible seulement dans Notion.', open: 'Ouvrir dans Notion', openPage: (title) => `${title} : ouvrir dans Notion` },
+  blocks: { done: 'Fait', todo: 'À faire', table: 'Tableau', onlyInNotion: 'Contenu visible seulement dans Notion.', open: 'Ouvrir dans Notion', openPage: (title) => `${title} : ouvrir dans Notion`, linkedPage: 'Ouvrir la page liée dans Notion', contents: 'Dans cette leçon', video: 'Vidéo', file: 'Ouvrir le fichier', tab: (n) => `Onglet ${n}` },
   sync: { failed: 'Progression non synchronisée. Elle est gardée sur cet appareil.' },
   exam: {
     title: 'Examen blanc', intro: 'Comme le jour J : un temps limité, pas d’aide, et la correction à la fin. Les questions changent à chaque fois.',

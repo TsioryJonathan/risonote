@@ -6,6 +6,8 @@ export type Text = {
   underline?: true
   code?: true
   math?: true
+  mention?: true
+  color?: string
   href?: string
 }
 
@@ -21,6 +23,18 @@ export type Block = {
   cells?: Text[][]
   caption?: Text[]
   columnHeader?: boolean
+  rowHeader?: boolean
+  /** « red » or « red_background », as Notion names them. */
+  color?: string
+  toggleable?: boolean
+  /** First number of a list, and « letters » or « roman » when it does not use numbers. */
+  start?: number
+  format?: string
+  /** Share of the width taken by a column. */
+  ratio?: number
+  /** Address outside Notion. Files kept by Notion have none, because their links expire. */
+  url?: string
+  name?: string
 }
 
 export type Lesson = { id: string; title: string; url: string; blocks: Block[] }

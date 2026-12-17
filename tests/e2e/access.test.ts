@@ -12,7 +12,7 @@ for (const path of ['/', '/quiz', '/courses/x/y', '/login/x']) {
 
 test('API routes answer 401 without a cookie', async () => {
   assert.equal((await anonymous('/api/progress')).status, 401)
-  assert.equal((await anonymous('/api/image/abc')).status, 401)
+  assert.equal((await anonymous('/api/file/abc')).status, 401)
 })
 
 test('a forged cookie is refused', async () => {

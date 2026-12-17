@@ -39,7 +39,7 @@ test('text inside a toggle heading is kept', () => {
 test('courses come from the child pages, and hidden pages never appear', async () => {
   const courses = await loadCourses(demoReader)
   assert.deepEqual(courses.map((c) => [c.code, c.slug, c.title]), [['ART1', 'art1', 'Risograph printing'], ['CS1', 'cs1', 'Writing clear code'], ['MEM1', 'mem1', 'How to remember']])
-  assert.deepEqual(courses[1].lessons.map((l) => l.title), ['Introduction', '1. Naming', '2. Small functions'])
+  assert.deepEqual(courses[1].lessons.map((l) => l.title), ['Introduction', '1. Naming', '2. Small functions', '3. Every format'])
   assert.doesNotMatch(JSON.stringify(courses), /Private page|SECRET/)
 })
 

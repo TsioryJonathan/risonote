@@ -1,4 +1,4 @@
-import { t } from '../../i18n.ts'
+import { locale, t } from '../../i18n.ts'
 import { HIDDEN, ROOT } from './config.ts'
 import { splitLessons } from './split.ts'
 import type { Block, Content, Course, NotionReader, RawBlock, Text } from './types.ts'
@@ -7,10 +7,13 @@ type RawText = {
   plain_text: string
   href: string | null
   type: string
-  annotations: { bold: boolean; italic: boolean; strikethrough: boolean; underline: boolean; code: boolean }
+  annotations: { bold: boolean; italic: boolean; strikethrough: boolean; underline: boolean; code: boolean; color?: string }
+  mention?: { type: string; date?: { start: string; end: string | null } }
 }
 
 const dashless = (id: string) => id.replaceAll('-', '')
+
+const day = (date: string) => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(date).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' }) : date)
 
 function toText(raw: RawText): Text {
   const a = raw.annotations
@@ -22,7 +25,19 @@ function toText(raw: RawText): Text {
   if (a.code) text.code = true
   if (raw.type === 'equation') text.math = true
   if (raw.href) text.href = raw.href
+  if (a.color && a.color !== 'default') text.color = a.color
+  if (raw.type === 'mention') {
+    text.mention = true
+    const date = raw.mention?.date
+    if (date) text.text = [date.start, date.end].filter((d) => d !== null).map(day).join(' → ')
+  }
   return text
+}
+
+/** Links that Notion signs stop working after an hour, so they are left out. */
+function addressOf(data: Record<string, unknown>): string | undefined {
+  const url = data.url ?? (data.external as { url?: unknown } | undefined)?.url
+  return typeof url === 'string' && url && !url.includes('X-Amz-') ? url : undefined
 }
 
 /** Keeps only what the site displays, which also keeps the cache small. */
@@ -40,6 +55,17 @@ export function compact(raw: RawBlock, children: Block[] = []): Block {
   if (typeof data.language === 'string') block.language = data.language
   if (Array.isArray(data.cells)) block.cells = (data.cells as RawText[][]).map((cell) => cell.map(toText))
   if (data.has_column_header === true) block.columnHeader = true
+  if (data.has_row_header === true) block.rowHeader = true
+  if (data.is_toggleable === true) block.toggleable = true
+  if (typeof data.color === 'string' && data.color !== 'default') block.color = data.color
+  if (typeof data.list_start_index === 'number') block.start = data.list_start_index
+  if (typeof data.list_format === 'string') block.format = data.list_format
+  if (typeof data.width_ratio === 'number') block.ratio = data.width_ratio
+  if (typeof data.name === 'string' && data.name) block.name = data.name
+  const url = addressOf(data)
+  if (url) block.url = url
+  const linked = data.page_id ?? data.database_id
+  if (raw.type === 'link_to_page' && typeof linked === 'string') block.url = `https://www.notion.so/${dashless(linked)}`
   const icon = data.icon as { type?: string; emoji?: string } | null | undefined
   if (icon?.type === 'emoji') block.icon = icon.emoji
   return block

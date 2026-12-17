@@ -23,7 +23,7 @@ const cachedCourse = unstable_cache(
     if (size > SIZE_LIMIT * 0.8) console.error(`Course ${course.code} is close to the cache limit: ${size} bytes`)
     return { at: Date.now(), course }
   },
-  ['notion-course-v2'],
+  ['notion-course-v3'],
   { revalidate: CACHE_SECONDS },
 )
 

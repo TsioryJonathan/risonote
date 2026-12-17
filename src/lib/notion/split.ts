@@ -5,7 +5,7 @@ import type { Block, Lesson } from './types.ts'
 /** Blocks that only count through their text or their children. Any other type is content. */
 const CONTAINERS = new Set([
   'paragraph', 'heading_1', 'heading_2', 'heading_3', 'heading_4', 'bulleted_list_item', 'numbered_list_item', 'to_do',
-  'quote', 'callout', 'toggle', 'code', 'equation', 'column_list', 'column', 'synced_block',
+  'quote', 'callout', 'toggle', 'code', 'equation', 'column_list', 'column', 'synced_block', 'tab',
   'divider', 'table_of_contents', 'breadcrumb',
 ])
 

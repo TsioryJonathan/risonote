@@ -49,7 +49,32 @@ const everyBlock = [
   text('code', 'SELECT title FROM lesson;', { language: 'sql' }),
   raw('divider'),
   text('toggle', 'A detail to open', {}, [p('Toggles work too.')]),
-  raw('file', { type: 'file', caption: [] }),
+  raw('unsupported'),
+]
+
+const column = (ratio: number, ...children: RawBlock[]) => raw('column', { width_ratio: ratio }, children)
+const tab = (title: string, ...children: RawBlock[]) => text('paragraph', title, {}, children)
+
+const everyFormat = [
+  raw('table_of_contents', { color: 'default' }),
+  h2('Text'),
+  raw('paragraph', { rich_text: [
+    rich('Underlined', { underline: true }), rich(', '), rich('struck out', { strikethrough: true }), rich(', '), rich('in red', { color: 'red' }), rich(', '),
+    rich('highlighted in yellow', { color: 'yellow_background' }), rich(' or '), rich('in green', { color: 'green_background', bold: true }), rich('. Due on '),
+    { ...rich('2026-12-17'), type: 'mention', mention: { type: 'date', date: { start: '2026-12-17', end: null } } }, rich('.'),
+  ] }),
+  text('paragraph', 'A whole paragraph can have a background.', { color: 'blue_background' }),
+  text('callout', 'So can a callout.', { icon: { type: 'emoji', emoji: '💡' }, color: 'purple_background' }),
+  h2('Lists'),
+  text('numbered_list_item', 'This list starts at three', { list_start_index: 3, list_format: 'letters' }),
+  text('numbered_list_item', 'and uses letters.'),
+  h2('Layout'),
+  raw('column_list', {}, [column(0.6, text('heading_3', 'Wide column'), p('It takes more room.')), column(0.4, text('heading_3', 'Narrow column'), p('It sits next to it.'))]),
+  raw('tab', {}, [tab('Question', p('What does a tab hide?')), tab('Answer', p('Whatever you would rather look for first.'))]),
+  text('heading_3', 'A heading that folds', { is_toggleable: true }, [p('Handy for an answer you want to guess.')]),
+  raw('table', { has_column_header: true, has_row_header: true }, [row('', 'Text', 'Block'), row('Colour', 'yes', 'yes'), row('Highlight', 'yes', 'yes')]),
+  h2('Links'),
+  raw('bookmark', { url: 'https://example.com/guide', caption: [rich('A saved link')] }),
 ]
 
 /** Present only when an ID is hidden, so that the tests can check it never shows. */
@@ -71,6 +96,7 @@ tree.set(DEMO_ROOT, [
     p('Two short lessons about code that others can read.'),
     child('b1'.repeat(16), '1. Naming', everyBlock),
     child('b2'.repeat(16), '2. Small functions', [p('A function should do one thing, at one level of detail.')]),
+    child('b3'.repeat(16), '3. Every format', everyFormat),
   ]),
   child('c'.repeat(32), 'MEM1 · How to remember', [
     h1('Testing yourself'), p('Trying to recall an idea fixes it better than reading it again, even when the answer is wrong at first.'),

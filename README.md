@@ -28,7 +28,7 @@ Risonote turns a Notion folder into a private website for revising. You keep wri
 
 - **Notion stays the editor.** Change a note and the site follows within about five minutes, without a redeploy.
 - **Long pages become lessons.** Every level-1 heading and every child page is a lesson. Empty sections are skipped.
-- **Made for reading.** Headings, lists, to-dos, tables, callouts, toggles, equations, images and highlighted code. Anything else gets a link to Notion instead of disappearing.
+- **Made for reading.** Colours, highlights, columns, tabs, tables, callouts, toggles, equations, videos, files, code and [everything else Notion gives](#what-is-shown). The rest gets a link to Notion instead of disappearing.
 - **Before and after code.** A code block with `// Before` and `// After` comments becomes two tabs.
 - **Quizzes.** By course, by lesson, or only the questions you missed, with an explanation after each answer. Playable with the keyboard.
 - **Mock exam.** A timed paper drawn from your own bank: choices, code to read and open questions, with a mark out of 20 and the lessons to read again. The assistant marks the open answers, or you do it yourself with a guide.
@@ -123,6 +123,19 @@ Is the exact pressure part of the exam?
 | Heading 1 that is only a date, such as `05/10/2026` | A lesson called "Session of 05/10/2026" |
 | Headings 2 and 3 | The parts of a lesson |
 | Lesson with nothing in it | Not shown |
+
+### What is shown
+
+| | Formats |
+|---|---|
+| **Text** | Bold, italic, underline, strikethrough, inline code and equations, links, mentions, the nine text colours and the nine highlights |
+| **Blocks** | Paragraphs, headings (also the ones that fold), bulleted, numbered and lettered lists, to-dos, quotes, callouts, toggles, dividers, code, equations, tables with header rows and columns, and their colours |
+| **Layout** | Columns, which stack on a phone, tabs, synced blocks and tables of contents |
+| **Media** | Images, videos, sounds, and players for YouTube, Vimeo and Loom |
+| **Cards that open a new tab** | PDFs, files, bookmarks, embeds and link previews |
+| **Links to Notion** | Databases, pages inside a lesson, and blocks that the Notion API does not give, such as buttons |
+
+Custom emoji appear as their name, like `:party:`. The demo lesson "Every format" shows most of these.
 
 ### Tips
 

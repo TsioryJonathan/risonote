@@ -22,11 +22,24 @@ test('a course lists its lessons', async () => {
 test('every kind of block is shown, safely', async () => {
   const page = await html(NAMING)
   const body = page.slice(page.indexOf('<article'), page.indexOf('</article>'))
-  for (const part of [/<h2>Say what you mean/, /<strong>saves the reader/, /<code>n<\/code>/, /<ul><li>/, /<ol>/, /class="box on"/, /<blockquote>/, /class="callout"/, /<th scope="col">Before/, /class="katex/, /shiki/, /<details><summary>A detail/, /<hr/, /Open in Notion/, /Before<\/button>/, /After<\/button>/, /Test me on this lesson/])
+  for (const part of [/<h2 id="[0-9a-f]{32}">Say what you mean/, /<strong>saves the reader/, /<code>n<\/code>/, /<ul><li>/, /<ol>/, /class="box on"/, /<blockquote>/, /class="callout"/, /<th scope="col">Before/, /class="katex/, /shiki/, /<details><summary>A detail/, /<hr/, /Open in Notion/, /Before<\/button>/, /After<\/button>/, /Test me on this lesson/])
     assert.match(body, part)
   assert.match(body, /&lt;b&gt;tags/)
   assert.doesNotMatch(body, /href="javascript:/)
   assert.match(body, /href="https:\/\/example\.com"/)
+})
+
+test('colours, highlights, columns, tabs and links are shown', async () => {
+  const page = await html(`/courses/cs1/${'b3'.repeat(16)}`)
+  const body = page.slice(page.indexOf('<article'), page.indexOf('</article>'))
+  for (const part of [
+    /<u>Underlined<\/u>/, /<s>struck out/, /<span class="ink-red">in red/, /<mark class="hl hl-yellow">highlighted/, /<mark class="hl hl-green"><strong>in green/, /class="mention">December 17, 2026/,
+    /<p class="hl hl-blue">/, /class="callout hl hl-purple"/, /<ol start="3" style="list-style-type:lower-alpha">/, /grid-template-columns:minmax\(0,\s*0?\.6fr\)/,
+    /class="tab" aria-pressed="true">Question/, /hidden="">.*?look for first/, /<details class="fold"><summary><h3/, /<th scope="row">Colour/, /<a class="card" href="https:\/\/example\.com\/guide"/,
+  ]) assert.match(body, part)
+  const [, id] = /<nav class="contents"[^>]*><a class="in-heading_2" href="#([0-9a-f]{32})">Text/.exec(body)!
+  assert.match(body, new RegExp(`<h2 id="${id}">Text`))
+  assert.doesNotMatch(body, /Open in Notion/)
 })
 
 test('hidden and unknown pages answer 404', async () => {
