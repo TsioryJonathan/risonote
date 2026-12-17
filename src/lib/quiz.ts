@@ -9,6 +9,8 @@ export type Question = {
   answer: string
   wrong: string[]
   why: string
+  /** Written by the assistant: shown as such and left out of the progress. */
+  ai?: true
 }
 export type Option = { text: string; correct: boolean }
 export type Item = { question: Question; options: Option[] }

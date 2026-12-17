@@ -16,6 +16,7 @@ SITE_PASSWORD=demo SESSION_SECRET=demo DEMO_NOTES=1 npm run dev
 
 - Write the test first when you fix a bug or change the logic in `src/lib`.
 - Keep `src/lib` free of dependencies where it already is, so that `npm test` runs without installing anything.
+- Changes to the assistant's prompts need a few real answers pasted in the pull request, good and bad.
 - Put every visible text in `src/i18n.ts`, in all languages.
 - Check your change with the keyboard, at phone width, and in dark mode.
 - Never commit keys, page IDs or personal notes.

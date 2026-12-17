@@ -1,7 +1,7 @@
 {
   "name": "risonote",
   "version": "1.0.0",
-  "description": "Turn your Notion notes into a private revision site with quizzes and synced progress",
+  "description": "Turn your Notion notes into a private revision site with quizzes, synced progress and an optional AI assistant",
   "license": "MIT",
   "author": "Tsiory Jonathan",
   "repository": "github:TsioryJonathan/risonote",
@@ -22,6 +22,8 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
     "server-only": "0.0.1",
     "shiki": "4.6.1"
   },

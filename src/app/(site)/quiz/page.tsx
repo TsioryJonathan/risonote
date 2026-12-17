@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { QuizScreen } from '../../../components/quiz/QuizScreen.tsx'
 import { t } from '../../../i18n.ts'
+import { hasAssistant } from '../../../lib/assistant/provider.ts'
 import { requireSession } from '../../../lib/guard.ts'
 import { getContent } from '../../../lib/notion/content.ts'
 import { QUESTIONS } from '../../../lib/questions.ts'
@@ -30,6 +31,7 @@ export default async function QuizPage({ searchParams }: Props) {
       course={course?.code ?? null}
       lesson={lesson ? { id: lesson.id, title: lesson.title } : null}
       review={review === '1'}
+      assistant={content.ok && hasAssistant()}
     />
   )
 }

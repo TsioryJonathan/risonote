@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { AskHere } from '../../../../components/assistant/Bubble.tsx'
 import { ContentError } from '../../../../components/ContentError.tsx'
 import { CourseBar, LessonStatus } from '../../../../components/Status.tsx'
 import { t } from '../../../../i18n.ts'
@@ -34,6 +35,7 @@ export default async function CoursePage({ params }: Props) {
           <b>{lesson.title}</b><LessonStatus lesson={{ id: lesson.id, title: lesson.title }} questions={questions} />
         </Link>
       ))}
+      <AskHere key={course.id} place={{ course: course.code, lesson: null }} />
     </>
   )
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { AskHere } from '../../../../../components/assistant/Bubble.tsx'
 import { Blocks } from '../../../../../components/blocks/Blocks.tsx'
 import { ContentError } from '../../../../../components/ContentError.tsx'
 import { ReadMarker } from '../../../../../components/ReadMarker.tsx'
@@ -48,6 +49,7 @@ export default async function LessonPage({ params }: Props) {
           <div className="note"><Blocks blocks={lesson.blocks} pageUrl={lesson.url} /></div>
           <ReadMarker lessonId={lesson.id} />
           {hasQuestions && <div className="acts"><Link className="btn" href={`/quiz?course=${slug}&lesson=${lesson.id}`}>{t.lesson.test}</Link></div>}
+          <AskHere key={lesson.id} place={{ course: course.code, lesson: { id: lesson.id, title: lesson.title } }} />
           <div className="pn">
             {previous && <Link href={`/courses/${slug}/${previous.id}`}>{t.lesson.previous(previous.title)}</Link>}
             {next ? <Link href={`/courses/${slug}/${next.id}`}>{t.lesson.next(next.title)}</Link> : <Link href={`/courses/${slug}`}>{t.lesson.back}</Link>}

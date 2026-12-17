@@ -6,6 +6,7 @@ export const MAX_BATCH = 20
 function valid(input: unknown): input is Entry {
   const { key, value, at } = (input ?? {}) as Partial<Entry>
   if (typeof key !== 'string' || typeof value !== 'string' || typeof at !== 'number' || !Number.isFinite(at) || at < 0) return false
+  if (key.startsWith('q:ai-')) return false // questions written by the assistant never count
   if (/^q:[\w-]{1,64}$/.test(key)) return value === 'ok' || value === 'ko'
   if (/^l:[0-9a-f]{32}$/.test(key)) return value === 'read'
   return key === 'last' && /^[0-9a-f]{32}$/.test(value)
